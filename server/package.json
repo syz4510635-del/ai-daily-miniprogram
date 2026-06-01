@@ -1,0 +1,12 @@
+{
+  "name": "ai-daily-proxy",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Optional HTTPS proxy for the AI Daily mini program.",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

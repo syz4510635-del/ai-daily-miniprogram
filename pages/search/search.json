@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "搜索 AI",
+  "usingComponents": {
+    "news-card": "/components/news-card/news-card"
+  },
+  "enablePullDownRefresh": false
+}

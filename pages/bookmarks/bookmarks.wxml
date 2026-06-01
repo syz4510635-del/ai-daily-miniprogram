@@ -1,0 +1,22 @@
+<view class="page">
+  <view class="page-head">
+    <view>
+      <view class="head-title">我的收藏</view>
+      <view class="head-subtitle">把值得回看的模型、产品、论文和观点先收起来。</view>
+    </view>
+    <button class="ghost-button head-action" wx:if="{{items.length}}" bindtap="copyFavorites">复制</button>
+  </view>
+
+  <view wx:if="{{items.length === 0}}" class="empty-state surface">
+    <view class="state-title">还没有收藏</view>
+    <view>在日报、精选或搜索页点“收藏”，这里会自动同步。</view>
+  </view>
+
+  <news-card
+    wx:for="{{items}}"
+    wx:key="id"
+    item="{{item}}"
+    bind:toggle-save="onToggleSave"
+    bind:copy-link="onCopyLink"
+  />
+</view>

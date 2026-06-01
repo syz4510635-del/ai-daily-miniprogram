@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "AI 精选",
+  "usingComponents": {
+    "news-card": "/components/news-card/news-card"
+  },
+  "enablePullDownRefresh": true
+}

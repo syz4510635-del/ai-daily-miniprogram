@@ -1,0 +1,87 @@
+.search-head {
+  margin-bottom: 22rpx;
+}
+
+.head-title {
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.head-subtitle {
+  margin-top: 10rpx;
+  color: #68716a;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.search-box {
+  margin-bottom: 18rpx;
+  padding: 14rpx;
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.search-input {
+  flex: 1;
+  min-height: 72rpx;
+  padding: 0 8rpx;
+  color: #17211b;
+  font-size: 29rpx;
+}
+
+.search-button {
+  flex: 0 0 auto;
+  min-width: 116rpx;
+}
+
+.clear-button {
+  flex: 0 0 auto;
+  min-height: 56rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  color: #68716a;
+  background: #eef3ef;
+  font-size: 24rpx;
+}
+
+.filter-row {
+  margin-bottom: 24rpx;
+}
+
+.hint-block {
+  margin-top: 24rpx;
+}
+
+.hint-title {
+  margin-bottom: 14rpx;
+  color: #46524a;
+  font-size: 25rpx;
+  font-weight: 800;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14rpx;
+}
+
+.chip-button {
+  min-height: 60rpx;
+  padding: 0 22rpx;
+  border-radius: 999rpx;
+  color: #17382f;
+  background: #dff2eb;
+  font-size: 25rpx;
+}
+
+.chip-button.recent {
+  color: #263b63;
+  background: #e7ecf6;
+}
+
+.result-count {
+  margin: 8rpx 0 18rpx;
+  color: #68716a;
+  font-size: 25rpx;
+}

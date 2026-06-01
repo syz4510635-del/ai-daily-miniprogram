@@ -1,0 +1,13 @@
+.DS_Store
+node_modules/
+dist/
+build/
+coverage/
+
+# WeChat Developer Tools local/private settings.
+project.private.config.json
+
+# Local environment files.
+.env
+.env.*
+!.env.example

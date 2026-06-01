@@ -1,0 +1,19 @@
+<view class="news-card {{compact ? 'compact' : ''}}">
+  <view class="card-top">
+    <view class="tag" wx:if="{{showCategory && item.categoryShortLabel}}">{{item.categoryShortLabel}}</view>
+    <view class="source">{{item.sourceName}}</view>
+  </view>
+
+  <view class="title">{{item.title}}</view>
+  <view class="summary" wx:if="{{!compact && item.summary}}">{{item.summary}}</view>
+
+  <view class="meta">
+    <text class="time">{{item.timeText || item.fullTimeText}}</text>
+    <view class="actions">
+      <button class="text-button {{item.saved ? 'saved' : ''}}" bindtap="onToggleSave">
+        {{item.saved ? "已收藏" : "收藏"}}
+      </button>
+      <button class="text-button" wx:if="{{item.sourceUrl}}" bindtap="onCopyLink">复制来源</button>
+    </view>
+  </view>
+</view>

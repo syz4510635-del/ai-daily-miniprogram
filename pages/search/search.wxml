@@ -1,0 +1,87 @@
+<view class="page">
+  <view class="search-head">
+    <view class="head-title">搜索 AI 动态</view>
+    <view class="head-subtitle">查公司、产品、模型、论文关键词，默认搜索最近 7 天精选池。</view>
+  </view>
+
+  <view class="search-box surface">
+    <input
+      class="search-input"
+      value="{{query}}"
+      placeholder="输入 OpenAI、Sora、RAG..."
+      confirm-type="search"
+      bindinput="onInput"
+      bindconfirm="search"
+    />
+    <button class="clear-button" wx:if="{{query}}" bindtap="clearQuery">清空</button>
+    <button class="primary-button search-button" bindtap="search">搜索</button>
+  </view>
+
+  <scroll-view class="pill-row filter-row" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="value"
+      class="pill {{activeCategory === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="changeCategory"
+    >
+      {{item.shortLabel}}
+    </view>
+  </scroll-view>
+
+  <view class="hint-block" wx:if="{{!searched && suggestions.length}}">
+    <view class="hint-title">热门关键词</view>
+    <view class="chips">
+      <button
+        wx:for="{{suggestions}}"
+        wx:key="*this"
+        class="chip-button"
+        data-value="{{item}}"
+        bindtap="useSuggestion"
+      >
+        {{item}}
+      </button>
+    </view>
+  </view>
+
+  <view class="hint-block" wx:if="{{!searched && recentQueries.length}}">
+    <view class="hint-title">最近搜索</view>
+    <view class="chips">
+      <button
+        wx:for="{{recentQueries}}"
+        wx:key="*this"
+        class="chip-button recent"
+        data-value="{{item}}"
+        bindtap="useSuggestion"
+      >
+        {{item}}
+      </button>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state surface">
+    <view class="state-title">正在搜索</view>
+    <view>从 AIHOT 精选池里匹配关键词。</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-state surface">
+    <view class="state-title">搜索失败</view>
+    <view>{{error}}</view>
+  </view>
+
+  <block wx:elif="{{searched}}">
+    <view wx:if="{{items.length === 0}}" class="empty-state surface">
+      <view class="state-title">没有匹配结果</view>
+      <view>试试换成英文产品名或更宽泛的关键词。</view>
+    </view>
+
+    <view wx:else class="result-count">找到 {{items.length}} 条结果</view>
+    <news-card
+      wx:for="{{items}}"
+      wx:key="id"
+      item="{{item}}"
+      bind:toggle-save="onToggleSave"
+      bind:copy-link="onCopyLink"
+    />
+  </block>
+</view>

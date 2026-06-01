@@ -1,0 +1,77 @@
+<view class="page">
+  <view class="page-head">
+    <view>
+      <view class="head-title">精选动态</view>
+      <view class="head-subtitle">按发布时间滚动查看 AIHOT 精选，也可以切到全量池。</view>
+    </view>
+    <button class="ghost-button head-refresh" bindtap="loadItems">刷新</button>
+  </view>
+
+  <scroll-view class="pill-row filter-row" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{windows}}"
+      wx:key="value"
+      class="pill {{activeWindow === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="changeWindow"
+    >
+      {{item.label}}
+    </view>
+  </scroll-view>
+
+  <scroll-view class="pill-row filter-row" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="value"
+      class="pill {{activeCategory === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="changeCategory"
+    >
+      {{item.shortLabel}}
+    </view>
+  </scroll-view>
+
+  <view class="mode-row">
+    <button
+      wx:for="{{modes}}"
+      wx:key="value"
+      class="mode-button {{mode === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="changeMode"
+    >
+      {{item.label}}
+    </button>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading-state surface">
+    <view class="state-title">正在加载精选</view>
+    <view>按当前筛选条件拉取最新动态。</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-state surface">
+    <view class="state-title">加载失败</view>
+    <view>{{error}}</view>
+    <button class="primary-button retry" bindtap="loadItems">重试</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{items.length === 0}}" class="empty-state surface">
+      <view class="state-title">暂无结果</view>
+      <view>换个分类或时间窗口试试。</view>
+    </view>
+
+    <news-card
+      wx:for="{{items}}"
+      wx:key="id"
+      item="{{item}}"
+      bind:toggle-save="onToggleSave"
+      bind:copy-link="onCopyLink"
+    />
+
+    <view class="load-more" wx:if="{{items.length > 0}}">
+      <button class="ghost-button" wx:if="{{hasNext && !loadingMore}}" bindtap="loadMore">加载更多</button>
+      <view wx:elif="{{loadingMore}}" class="muted">正在加载更多...</view>
+      <view wx:else class="muted">已经到底了</view>
+    </view>
+  </block>
+</view>

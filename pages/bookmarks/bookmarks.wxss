@@ -1,0 +1,23 @@
+.page-head {
+  margin-bottom: 22rpx;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18rpx;
+}
+
+.head-title {
+  font-size: 44rpx;
+  font-weight: 900;
+}
+
+.head-subtitle {
+  margin-top: 10rpx;
+  color: #68716a;
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.head-action {
+  flex: 0 0 auto;
+}

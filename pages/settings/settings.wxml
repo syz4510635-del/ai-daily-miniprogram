@@ -1,0 +1,48 @@
+<view class="page">
+  <view class="settings-head">
+    <view class="head-title">设置</view>
+    <view class="head-subtitle">这里放数据源、接口检测和上线前要处理的小程序配置。</view>
+  </view>
+
+  <view class="panel surface">
+    <view class="panel-title">数据源</view>
+    <view class="kv">
+      <view class="kv-label">AIHOT API</view>
+      <view class="kv-value mono">{{apiBaseUrl}}</view>
+    </view>
+    <view class="kv">
+      <view class="kv-label">官网</view>
+      <view class="kv-value mono">{{sourceHome}}</view>
+    </view>
+    <view class="button-row">
+      <button class="ghost-button" bindtap="copyApiBase">复制 API</button>
+      <button class="ghost-button" bindtap="copySourceHome">复制官网</button>
+    </view>
+  </view>
+
+  <view class="panel surface">
+    <view class="panel-title">接口状态</view>
+    <view class="status-line">{{status}}</view>
+    <button class="primary-button" loading="{{checking}}" bindtap="checkApi">检测连接</button>
+  </view>
+
+  <view class="panel surface">
+    <view class="panel-title">本地数据</view>
+    <view class="kv">
+      <view class="kv-label">收藏</view>
+      <view class="kv-value">{{favoriteCount}} 条</view>
+    </view>
+    <view class="kv">
+      <view class="kv-label">最近搜索</view>
+      <view class="kv-value">{{recentCount}} 条</view>
+    </view>
+    <button class="danger-button" bindtap="clearLocalData">清空本地数据</button>
+  </view>
+
+  <view class="panel deploy surface">
+    <view class="panel-title">上线提示</view>
+    <view class="deploy-item">1. 开发阶段已关闭合法域名校验，微信开发者工具可直接预览。</view>
+    <view class="deploy-item">2. 正式上线建议使用自己的 HTTPS 代理域名，再把代理域名加入 request 合法域名。</view>
+    <view class="deploy-item">3. 内容定位建议写成 AI 行业资讯工具，避免申请新闻时政类目。</view>
+  </view>
+</view>

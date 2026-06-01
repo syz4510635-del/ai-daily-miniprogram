@@ -1,0 +1,76 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-kicker">AIHOT DAILY</view>
+    <view class="hero-title">今日 AI 日报</view>
+    <view class="hero-subtitle">每天早上自动整理 AI 行业最值得看的发布、产品、研究和观点。</view>
+
+    <view class="hero-stats">
+      <view class="stat">
+        <view class="stat-number">{{totalCount || "-"}}</view>
+        <view class="stat-label">条重点</view>
+      </view>
+      <view class="stat">
+        <view class="stat-number">{{report ? report.sections.length : "-"}}</view>
+        <view class="stat-label">个栏目</view>
+      </view>
+      <view class="stat wide">
+        <view class="stat-date">{{report ? report.dateText : "加载中"}}</view>
+        <view class="stat-label">日报日期</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="toolbar">
+    <button class="primary-button" bindtap="loadDaily">刷新日报</button>
+    <button class="ghost-button" bindtap="copyDaily">复制全文</button>
+  </view>
+
+  <scroll-view class="pill-row category-row" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{categories}}"
+      wx:key="value"
+      class="pill {{activeCategory === item.value ? 'active' : ''}}"
+      data-value="{{item.value}}"
+      bindtap="changeCategory"
+    >
+      {{item.shortLabel}}
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{loading}}" class="loading-state surface">
+    <view class="state-title">正在拉取日报</view>
+    <view>连接 AIHOT，整理今天的栏目。</view>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-state surface">
+    <view class="state-title">加载失败</view>
+    <view>{{error}}</view>
+    <button class="primary-button retry" bindtap="loadDaily">重试</button>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{report && report.lead}}" class="lead surface">
+      <view class="lead-title">{{report.lead.title}}</view>
+      <view class="lead-body">{{report.lead.leadParagraph}}</view>
+    </view>
+
+    <block wx:for="{{visibleSections}}" wx:key="category">
+      <view class="section-title">
+        <view>
+          <view class="section-title-main">{{item.label}}</view>
+          <view class="section-title-sub">{{item.count}} 条更新</view>
+        </view>
+      </view>
+
+      <news-card
+        wx:for="{{item.items}}"
+        wx:for-item="news"
+        wx:key="id"
+        item="{{news}}"
+        show-category="{{false}}"
+        bind:toggle-save="onToggleSave"
+        bind:copy-link="onCopyLink"
+      />
+    </block>
+  </block>
+</view>
