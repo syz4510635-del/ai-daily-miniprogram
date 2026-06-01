@@ -70,4 +70,5 @@ curl "http://localhost:8787/api/public/daily"
 - 维护者：Sun Yuanzi / 孙源梓（`@syz4510635-del`）
 - 贡献指南：见 `CONTRIBUTING.md`
 - 维护者说明：见 `MAINTAINERS.md`
+- 维护计划：见 `MAINTENANCE_PLAN.md`
 - 许可证：MIT

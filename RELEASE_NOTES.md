@@ -17,4 +17,5 @@ Planned initial public release.
   MAINTAINERS correctly.
 - Create starter issues for documentation, UI compatibility, and deployment
   validation.
+- Use `MAINTENANCE_PLAN.md` as the source for initial issue bodies.
 - Tag `v0.1.0` after the first pushed public commit is verified on GitHub.
